@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Beni seviyor musun? 🐻</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: Arial;
+  background: #ffe4e1;
+  overflow: hidden;
+}
+
+img {
+  width: 200px;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+#noBtn {
+  position: absolute;
+}
+
+/* 🎉 full ekran */
+#celebration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: pink;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 999;
+  text-align: center;
+}
+
+#celebration img {
+  width: 250px;
+  border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Beni seviyor musun? 🐻</h2>
+
+<img src="https://i.imgur.com/6X4JQZQ.png">
+
+<div class="buttons">
+  <button onclick="yes()">Evet</button>
+  <button id="noBtn" onmouseover="moveNo()">Hayır</button>
+</div>
+
+<!-- 🎉 ekran -->
+<div id="celebration">
+  <h1>💖 Biliyordum! 💖</h1>
+  <img src="https://placekitten.com/300/300">
+</div>
+
+<script>
+function yes() {
+  document.getElementById("celebration").style.display = "flex";
+}
+
+function moveNo() {
+  let btn = document.getElementById("noBtn");
+
+  let x = Math.random() * 300 - 150;
+  let y = Math.random() * 200 - 100;
+
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+</script>
+
+</body>
+</html>
